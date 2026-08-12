@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="computational">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -970,6 +970,18 @@
 
     .closing-note strong { color: var(--yellow); }
 
+    .material-nav {
+      margin-top: 28px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .material-nav p { margin: 0; color: var(--ink-soft); }
+
     footer {
       margin-top: 48px;
       padding: 34px 16px;
@@ -1075,7 +1087,7 @@
 
   <nav class="site-nav" aria-label="Navigasi materi">
     <div class="nav-inner">
-      <a class="brand" href="#beranda" aria-label="Kembali ke awal">
+      <a class="brand" href="../../" aria-label="Kembali ke Portal Ruang Belajar Informatika">
         <span class="brand-mark">BK</span>
         <span class="brand-text">Berpikir Komputasional</span>
       </a>
@@ -1585,11 +1597,17 @@
       </div>
 
       <div class="closing-note"><strong>Ingat:</strong> solusi yang baik bukan hanya menghasilkan jawaban. Solusi itu juga dapat dijelaskan, diperiksa, dan dipilih berdasarkan keadaan persoalannya.</div>
+      <div class="soft-panel material-nav">
+        <p><strong>Materi berikutnya:</strong> gambarkan algoritma dan percabangan dengan simbol.</p>
+        <a class="button-link" href="../algoritma-flowchart/">Lanjut ke Flowchart →</a>
+      </div>
     </section>
   </main>
 
   <footer>
     <p>Media Belajar Mandiri · Berpikir Komputasional · Informatika Kelas X</p>
+    <p><strong>Aflahul Mukmin, S.Kom.</strong></p>
+    <p>Dibuat untuk pembelajaran mandiri murid dan pembelajaran kelas X PPLG/RPL · <a href="../../">Ruang Belajar Informatika</a></p>
   </footer>
 
   <script id="media-core">

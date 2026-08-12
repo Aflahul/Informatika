@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="flowchart">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Media belajar mandiri Algoritma dan Flowchart untuk kelas X PPLG/RPL.">
+  <meta name="theme-color" content="#17645f">
+  <title>Algoritma dan Flowchart — Media Belajar Mandiri</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #183d3b;
+      --muted: #4d6866;
+      --teal: #17645f;
+      --teal-2: #25837c;
+      --teal-dark: #0e4946;
+      --amber: #e7b54b;
+      --amber-ink: #795216;
+      --coral: #d76d57;
+      --green: #4f8063;
+      --paper: #f8f6ed;
+      --base: #e8e5d8;
+      --line: rgba(24,61,59,.16);
+      --shadow: rgba(72,68,54,.21);
+      --light: rgba(255,255,255,.88);
+      --content: 1120px;
+      --header: 74px;
+      --radius: 26px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body { margin: 0; min-width: 320px; color: var(--ink); background: radial-gradient(circle at 8% 3%, rgba(255,255,255,.88), transparent 25rem), radial-gradient(circle at 92% 38%, rgba(37,131,124,.11), transparent 27rem), linear-gradient(145deg, #eeebdf, #dedacc); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid #a13f2e; outline-offset: 4px; }
+    .skip-link { position: fixed; z-index: 999; top: 7px; left: 7px; padding: 10px 14px; transform: translateY(-160%); border-radius: 10px; color: white; background: var(--teal-dark); }
+    .skip-link:focus { transform: translateY(0); }
+    .progress { position: fixed; z-index: 90; inset: 0 0 auto; height: 4px; background: rgba(23,100,95,.12); }
+    .progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--amber), var(--coral)); }
+
+    .site-nav { position: sticky; z-index: 80; top: 0; border-bottom: 1px solid rgba(255,255,255,.55); background: rgba(232,229,216,.9); box-shadow: 0 9px 22px rgba(72,64,48,.12); backdrop-filter: blur(14px); }
+    .nav-inner { width: min(calc(100% - 28px), var(--content)); min-height: var(--header); margin: auto; display: flex; align-items: center; gap: 14px; }
+    .portal-link { min-width: 44px; min-height: 44px; padding: 9px 13px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 13px; color: white; background: var(--teal); box-shadow: 5px 6px 12px rgba(53,65,61,.23), -4px -4px 10px white; font-weight: 850; text-decoration: none; }
+    .nav-scroll { margin-left: auto; padding: 9px 2px; display: flex; gap: 5px; overflow-x: auto; scrollbar-width: thin; }
+    .nav-scroll a { min-height: 44px; padding: 9px 11px; display: inline-flex; align-items: center; border-radius: 12px; color: var(--muted); font-size: .86rem; font-weight: 750; text-decoration: none; white-space: nowrap; }
+    .nav-scroll a[aria-current="true"] { color: var(--teal-dark); background: #dedbce; box-shadow: inset 3px 3px 7px rgba(91,82,65,.17), inset -3px -3px 7px white; }
+
+    main { overflow: clip; }
+    .wrap { width: min(calc(100% - 32px), var(--content)); margin-inline: auto; }
+    .hero { min-height: min(780px, calc(100svh - var(--header))); padding: clamp(55px, 8vw, 100px) 0 76px; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(330px, .98fr); gap: clamp(36px, 7vw, 80px); align-items: center; }
+    .eyebrow, .kicker { color: var(--amber-ink); font-size: .77rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow { margin: 0 0 18px; display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.76); border-radius: 999px; background: rgba(255,255,255,.38); box-shadow: 4px 4px 10px var(--shadow), -4px -4px 10px white; }
+    .eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(231,181,75,.2); }
+    h1, h2, h3 { line-height: 1.14; }
+    h1 { margin: 0; color: var(--teal-dark); font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 950; letter-spacing: -.07em; }
+    h1 span { display: block; color: transparent; -webkit-text-stroke: 2px var(--teal-dark); font-size: .63em; }
+    .lead { max-width: 680px; margin: 24px 0 0; color: var(--muted); font-size: clamp(1.04rem, 1.8vw, 1.22rem); }
+    .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { min-height: 48px; padding: 12px 17px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.7); border-radius: 15px; color: white; background: linear-gradient(145deg, #25837c, #10524e); box-shadow: 7px 7px 15px rgba(68,61,47,.23), -6px -6px 14px rgba(255,255,255,.8); font-weight: 830; text-decoration: none; cursor: pointer; }
+    .button.secondary { color: var(--teal-dark); background: linear-gradient(145deg, #f4f1e8, #dad6c8); }
+    .button:active { box-shadow: inset 4px 4px 9px rgba(17,73,69,.3), inset -3px -3px 8px rgba(255,255,255,.42); transform: translateY(1px); }
+    .button:disabled { opacity: .58; cursor: not-allowed; }
+
+    .flow-board { position: relative; min-height: 500px; padding: 30px; transform: rotate(1.5deg); border: 10px solid #a67a46; border-radius: 20px; background: #174d49; box-shadow: 21px 23px 41px rgba(68,57,42,.27), -15px -15px 30px rgba(255,255,255,.72), inset 8px 8px 18px rgba(8,45,42,.32); }
+    .board-title { margin: 0 0 25px; color: #fff4d7; font-family: "Segoe Print", "Bradley Hand", cursive; font-weight: 800; text-align: center; }
+    .board-path { display: grid; justify-items: center; gap: 14px; color: white; }
+    .chalk-node { min-width: 160px; min-height: 50px; padding: 11px 18px; display: grid; place-items: center; border: 2px solid rgba(255,255,255,.88); text-align: center; font-weight: 820; }
+    .chalk-node.start { border-radius: 999px; }
+    .chalk-node.decision { width: 150px; min-height: 78px; clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); background: rgba(255,255,255,.07); }
+    .chalk-arrow { color: var(--amber); font-size: 1.6rem; line-height: 1; }
+    .branch-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .branch-row div { padding: 12px; border: 2px dashed rgba(255,255,255,.7); border-radius: 12px; text-align: center; font-size: .84rem; font-weight: 750; }
+    .chalk { position: absolute; right: 20px; bottom: 16px; width: 90px; height: 11px; transform: rotate(-8deg); border-radius: 4px; background: #f4e8c8; box-shadow: 4px 5px 8px rgba(0,0,0,.25); }
+
+    .section { padding: clamp(76px, 9vw, 118px) 0; }
+    .kicker { margin: 0 0 10px; }
+    .section-title { max-width: 830px; margin: 0; color: var(--teal-dark); font-size: clamp(2.1rem, 5vw, 4.15rem); font-weight: 930; letter-spacing: -.05em; }
+    .section-intro { max-width: 780px; margin: 18px 0 0; color: var(--muted); font-size: 1.08rem; }
+    .soft-panel { border: 1px solid rgba(255,255,255,.75); border-radius: var(--radius); background: linear-gradient(145deg, #f1eee4, #d9d5c8); box-shadow: 12px 13px 25px rgba(80,69,51,.18), -9px -9px 22px rgba(255,255,255,.78); }
+    .paper { border: 1px solid rgba(24,61,59,.09); border-radius: 5px 20px 20px 5px; background: linear-gradient(90deg, transparent 31px, rgba(215,109,87,.24) 32px, transparent 33px), repeating-linear-gradient(0deg, transparent 0 31px, rgba(37,131,124,.1) 31px 32px), var(--paper); box-shadow: 10px 12px 22px rgba(78,66,48,.16); }
+
+    .objective-panel { margin-top: 40px; padding: clamp(26px, 5vw, 46px); display: grid; grid-template-columns: .72fr 1.28fr; gap: 35px; }
+    .objective-panel h3 { margin: 0; color: var(--teal); font-size: 1.55rem; }
+    .check-list { margin: 0; padding: 0; display: grid; gap: 13px; list-style: none; }
+    .check-list li { position: relative; padding-left: 34px; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; color: white; background: var(--teal); font-size: .8rem; font-weight: 900; }
+    .concept-grid { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .concept-card { min-height: 250px; padding: 28px; }
+    .concept-card h3 { margin: 18px 0 10px; color: var(--teal-dark); font-size: 1.42rem; }
+    .concept-card p { color: var(--muted); }
+    .concept-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 17px; color: white; background: var(--teal); box-shadow: 5px 6px 11px rgba(55,65,60,.24), -4px -4px 10px white; font-weight: 900; }
+    .concept-card:nth-child(2) .concept-icon { background: var(--amber); color: #61430f; }
+    .concept-card:nth-child(3) .concept-icon { background: var(--coral); }
+
+    .symbol-grid { margin-top: 44px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+    .symbol-card { grid-column: span 2; min-height: 300px; padding: 26px; display: flex; flex-direction: column; }
+    .symbol-card:nth-child(4), .symbol-card:nth-child(5), .symbol-card:nth-child(6) { grid-column: span 2; }
+    .symbol-shape { min-height: 90px; display: grid; place-items: center; }
+    .shape { width: 150px; min-height: 60px; padding: 12px 17px; display: grid; place-items: center; border: 3px solid var(--teal); background: rgba(255,255,255,.32); color: var(--teal-dark); font-size: .76rem; font-weight: 900; text-align: center; }
+    .shape.terminator { border-radius: 999px; }
+    .shape.io { clip-path: polygon(15% 0,100% 0,85% 100%,0 100%); }
+    .shape.process { border-radius: 3px; }
+    .shape.decision { width: 120px; min-height: 90px; padding-inline: 27px; clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); }
+    .shape.flowline { position: relative; width: 155px; min-height: 8px; padding: 0; border: 0; background: var(--teal); }
+    .shape.flowline::after { content: ""; position: absolute; right: -1px; border: 11px solid transparent; border-left-color: var(--teal); transform: translateX(100%); }
+    .shape.connector { width: 72px; min-height: 72px; border-radius: 50%; }
+    .symbol-card h3 { margin: 18px 0 8px; color: var(--teal-dark); }
+    .symbol-card p { margin: 0; color: var(--muted); }
+    .example { margin-top: auto; padding-top: 16px; color: var(--amber-ink); font-size: .85rem; font-weight: 780; }
+
+    .rules-layout { margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .rule-card { padding: 30px; }
+    .rule-card h3 { margin: 0 0 18px; color: var(--teal-dark); }
+    .number-list { margin: 0; padding: 0; display: grid; gap: 13px; list-style: none; counter-reset: rule; }
+    .number-list li { position: relative; min-height: 44px; padding: 8px 0 8px 53px; counter-increment: rule; }
+    .number-list li::before { content: counter(rule); position: absolute; top: 3px; left: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: white; background: var(--teal); font-weight: 900; }
+    .logic-strip { margin-top: 30px; padding: 26px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: center; border-radius: 22px; background: #dedacd; box-shadow: inset 6px 6px 14px rgba(90,79,61,.17), inset -6px -6px 14px white; }
+    .logic-strip span { min-height: 72px; padding: 12px; display: grid; place-items: center; border-radius: 14px; color: white; background: var(--teal); text-align: center; font-weight: 820; }
+    .logic-strip span:nth-child(2) { background: var(--amber); color: #634614; }
+    .logic-strip span:nth-child(3) { background: var(--coral); }
+    .logic-strip span:nth-child(4) { background: var(--green); }
+
+    .lab { margin-top: 44px; padding: clamp(24px, 4vw, 38px); border: 1px solid rgba(255,255,255,.75); border-radius: 34px; background: #dfdbce; box-shadow: inset 8px 8px 18px rgba(91,78,59,.17), inset -8px -8px 18px rgba(255,255,255,.77); }
+    .lab-head { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+    .lab-head h3 { margin: 0; color: var(--teal-dark); font-size: 1.55rem; }
+    .lab-head p { max-width: 680px; margin: 7px 0 0; color: var(--muted); }
+    .lab-tag { flex: 0 0 auto; padding: 7px 10px; border-radius: 999px; color: #64440e; background: var(--amber); font-size: .74rem; font-weight: 900; text-transform: uppercase; }
+    .controls { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+    .field { display: grid; gap: 6px; }
+    .field label { color: var(--teal-dark); font-size: .82rem; font-weight: 850; }
+    select { min-width: 210px; min-height: 48px; padding: 10px 42px 10px 13px; border: 1px solid rgba(24,61,59,.13); border-radius: 14px; background: #ece8dc; box-shadow: inset 4px 4px 9px rgba(89,78,61,.16), inset -4px -4px 9px white; }
+
+    .sim-flow { margin-top: 30px; padding: 24px; display: grid; grid-template-columns: 1fr; gap: 10px; justify-items: center; align-items: center; border-radius: 23px; background: rgba(248,246,237,.62); }
+    .sim-node { width: min(100%, 360px); min-height: 70px; padding: 12px; display: grid; place-items: center; border: 2px solid rgba(23,100,95,.34); border-radius: 16px; color: var(--muted); background: #ebe7dc; text-align: center; font-size: .84rem; font-weight: 820; transition: .2s ease; }
+    .sim-node.decision { clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); border-radius: 0; }
+    .sim-node.active { color: white; background: var(--teal); border-color: var(--teal-dark); box-shadow: 0 0 0 5px rgba(231,181,75,.26), 5px 6px 12px rgba(42,74,69,.2); transform: translateY(-3px); }
+    .sim-branches { width: min(100%, 760px); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .sim-branches .sim-node { width: 100%; }
+    .flow-arrow { color: var(--teal); font-size: 1.5rem; font-weight: 950; line-height: 1; }
+    .status-box { min-height: 58px; margin-top: 20px; padding: 16px 18px; border-left: 6px solid var(--amber); border-radius: 0 15px 15px 0; background: rgba(255,255,255,.5); }
+
+    .practice-grid { margin-top: 42px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .mission { min-height: 310px; padding: 28px; }
+    .mission .badge { display: inline-flex; padding: 6px 9px; border-radius: 9px; color: white; background: var(--teal); font-size: .74rem; font-weight: 900; }
+    .mission:nth-child(2) .badge { background: var(--coral); }
+    .mission:nth-child(3) .badge { background: var(--green); }
+    .mission h3 { margin: 20px 0 10px; color: var(--teal-dark); }
+    .mission ul { padding-left: 19px; color: var(--muted); }
+    .review-box { margin-top: 30px; padding: 30px; }
+    .review-box h3 { margin: 0 0 17px; color: var(--teal-dark); }
+    .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .review-grid span { padding: 13px; border-radius: 12px; background: #e2ded2; box-shadow: inset 3px 3px 7px rgba(91,79,61,.14), inset -3px -3px 7px white; font-size: .88rem; font-weight: 740; }
+
+    .symbol-check { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .symbol-question { padding: 18px; border-radius: 15px; background: rgba(255,255,255,.48); }
+    .symbol-question label { display: block; margin-bottom: 8px; font-weight: 820; }
+    .symbol-question select { width: 100%; min-width: 0; }
+    .symbol-result { margin-top: 14px; color: var(--teal-dark); font-weight: 780; }
+
+    .quiz-grid { margin-top: 42px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .question { padding: 26px; }
+    .question-number { color: var(--amber-ink); font-size: .76rem; font-weight: 900; letter-spacing: .11em; }
+    .question h3 { margin: 10px 0 17px; color: var(--teal-dark); font-size: 1.1rem; }
+    .option { min-height: 44px; padding: 9px 11px; display: flex; align-items: center; gap: 10px; border-radius: 11px; cursor: pointer; }
+    .option:hover { background: rgba(255,255,255,.4); }
+    .option input { width: 18px; height: 18px; accent-color: var(--teal); }
+    .feedback { min-height: 24px; margin: 12px 0 0; font-size: .88rem; font-weight: 720; }
+    .question.correct { border-color: rgba(79,128,99,.45); }
+    .question.incorrect { border-color: rgba(215,109,87,.5); }
+    .quiz-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .score { min-height: 70px; margin-top: 22px; padding: 18px; border-radius: 18px; background: #ddd9cd; box-shadow: inset 5px 5px 11px rgba(91,78,60,.17), inset -5px -5px 11px white; }
+    .summary-grid { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .summary-card { padding: 30px; }
+    .summary-card h3 { margin: 0 0 16px; color: var(--teal-dark); }
+    .next-card { margin-top: 36px; padding: 30px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+
+    footer { padding: 34px 16px; color: #dbeae7; background: var(--teal-dark); text-align: center; }
+    footer p { margin: 4px 0; }
+    footer a { color: white; }
+    footer small { color: #b7d1cd; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .flow-board { width: min(100%, 520px); justify-self: center; }
+      .concept-grid, .practice-grid { grid-template-columns: 1fr; }
+      .symbol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .symbol-card, .symbol-card:nth-child(n) { grid-column: auto; }
+      .rules-layout { grid-template-columns: 1fr; }
+      .sim-flow { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .nav-scroll { max-width: calc(100vw - 105px); }
+      .portal-link span { display: none; }
+      h1 { font-size: clamp(2.7rem, 14vw, 4.4rem); }
+      .objective-panel, .summary-grid { grid-template-columns: 1fr; }
+      .symbol-grid, .quiz-grid, .symbol-check { grid-template-columns: 1fr; }
+      .logic-strip { grid-template-columns: 1fr 1fr; }
+      .lab-head { display: block; }
+      .lab-tag { display: inline-flex; margin-top: 12px; }
+      .sim-flow { grid-template-columns: 1fr; padding-inline: 14px; }
+      .sim-branches { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .sim-branches .sim-node { min-height: 88px; padding: 8px; font-size: .76rem; }
+      .review-grid { grid-template-columns: 1fr 1fr; }
+      .next-card { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    @media print { .site-nav, .progress, .hero-actions, .controls, .quiz-actions { display: none; } body { background: white; } .hero { min-height: auto; } .soft-panel, .paper, .lab { box-shadow: none; break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <nav class="site-nav" aria-label="Navigasi materi">
+    <div class="nav-inner">
+      <a class="portal-link" href="../../" aria-label="Kembali ke Portal Ruang Belajar Informatika">← <span>Portal</span></a>
+      <div class="nav-scroll">
+        <a href="#konsep">Konsep</a><a href="#simbol">Simbol</a><a href="#aturan">Aturan</a><a href="#simulasi">Simulasi</a><a href="#latihan">Latihan</a><a href="#kuis">Kuis</a><a href="#rangkuman">Rangkuman</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="konten">
+    <section class="hero wrap" id="beranda">
+      <div>
+        <p class="eyebrow">Materi 02 · Representasi visual</p>
+        <h1>Algoritma &amp; <span>FLOWCHART</span></h1>
+        <p class="lead">Flowchart membantu kita melihat urutan langkah, titik keputusan, dan jalur hasil. Diagram yang baik tidak hanya tampak rapi—alur logikanya juga dapat ditelusuri dan diuji.</p>
+        <div class="hero-actions"><a class="button" href="#konsep">Mulai belajar</a><a class="button secondary" href="#simulasi">Coba simulasi</a></div>
+      </div>
+      <div class="flow-board" role="img" aria-label="Contoh sederhana flowchart bercabang pada papan tulis">
+        <p class="board-title">Apakah hujan?</p>
+        <div class="board-path">
+          <div class="chalk-node start">MULAI</div><span class="chalk-arrow">↓</span>
+          <div class="chalk-node decision">HUJAN?</div><span class="chalk-arrow">↓</span>
+          <div class="branch-row"><div>YA → Bawa payung</div><div>TIDAK → Langsung berangkat</div></div>
+          <span class="chalk-arrow">↓</span><div class="chalk-node start">SAMPAI</div>
+        </div>
+        <span class="chalk" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="section wrap" id="konsep" aria-labelledby="konsep-title">
+      <p class="kicker">Mulai dari logikanya</p>
+      <h2 class="section-title" id="konsep-title">Algoritma lebih dulu, gambar kemudian.</h2>
+      <p class="section-intro">Algoritma adalah serangkaian langkah yang jelas, berurutan, dan terbatas untuk mencapai tujuan. Flowchart adalah salah satu cara untuk menggambarkan algoritma dengan simbol.</p>
+      <div class="objective-panel soft-panel">
+        <h3>Setelah belajar, murid dapat…</h3>
+        <ul class="check-list"><li>membedakan algoritma linear dan bercabang;</li><li>memilih simbol flowchart sesuai fungsi langkah;</li><li>membaca arah alur dan keputusan Ya/Tidak;</li><li>menguji flowchart menggunakan beberapa kondisi;</li><li>menemukan bagian alur yang ambigu atau belum lengkap.</li></ul>
+      </div>
+      <div class="concept-grid">
+        <article class="concept-card paper"><span class="concept-icon">01</span><h3>Jelas</h3><p>Setiap langkah menyebut tindakan atau kondisi secara spesifik. “Ambil itu” masih ambigu karena objeknya tidak jelas.</p></article>
+        <article class="concept-card paper"><span class="concept-icon">02</span><h3>Berurutan dan terbatas</h3><p>Ada awal, arah langkah yang dapat diikuti, dan akhir. Algoritma tidak berjalan tanpa batas.</p></article>
+        <article class="concept-card paper"><span class="concept-icon">03</span><h3>Dapat diuji</h3><p>Gunakan beberapa data atau keadaan untuk mengecek apakah semua jalur menghasilkan keluaran yang benar.</p></article>
+      </div>
+      <div class="logic-strip" role="group" aria-label="Pola logika input, proses, kondisi, dan output"><span>INPUT<br><small>data awal</small></span><span>PROSES<br><small>tindakan</small></span><span>KONDISI<br><small>pilihan jalur</small></span><span>OUTPUT<br><small>hasil</small></span></div>
+    </section>
+
+    <section class="section wrap" id="simbol" aria-labelledby="simbol-title">
+      <p class="kicker">Kamus visual</p>
+      <h2 class="section-title" id="simbol-title">Enam simbol utama flowchart.</h2>
+      <p class="section-intro">Bentuk simbol membawa makna. Karena itu, bentuk harus dipilih berdasarkan fungsi isi, bukan hanya agar diagram tampak bervariasi.</p>
+      <div class="symbol-grid">
+        <article class="symbol-card soft-panel"><div class="symbol-shape"><div class="shape terminator">MULAI / SELESAI</div></div><h3>Terminator</h3><p>Menandai awal atau akhir algoritma.</p><span class="example">Contoh: Mulai, Selesai</span></article>
+        <article class="symbol-card soft-panel"><div class="symbol-shape"><div class="shape io">INPUT / OUTPUT</div></div><h3>Input / Output</h3><p>Menerima data atau menampilkan hasil.</p><span class="example">Contoh: Input nama, tampilkan status</span></article>
+        <article class="symbol-card soft-panel"><div class="symbol-shape"><div class="shape process">PROSES</div></div><h3>Process</h3><p>Menunjukkan tindakan atau pengolahan yang dikerjakan.</p><span class="example">Contoh: Kurangi diamond</span></article>
+        <article class="symbol-card soft-panel"><div class="symbol-shape"><div class="shape decision">KONDISI?</div></div><h3>Decision</h3><p>Memeriksa kondisi dan membagi alur menjadi pilihan.</p><span class="example">Contoh: Apakah gold cukup?</span></article>
+        <article class="symbol-card soft-panel"><div class="symbol-shape"><div class="shape flowline" role="img" aria-label="Panah alur"></div></div><h3>Flowline</h3><p>Menunjukkan arah perpindahan dari satu langkah ke langkah berikutnya.</p><span class="example">Contoh: panah dari input ke proses</span></article>
+        <article class="symbol-card soft-panel"><div class="symbol-shape"><div class="shape connector">A</div></div><h3>Connector</h3><p>Menghubungkan alur yang terpisah pada bagian lain.</p><span class="example">Contoh: lanjut ke bagian A</span></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="aturan" aria-labelledby="aturan-title">
+      <p class="kicker">Buat agar dapat dibaca</p>
+      <h2 class="section-title" id="aturan-title">Aturan sederhana mencegah alur membingungkan.</h2>
+      <div class="rules-layout">
+        <article class="rule-card soft-panel"><h3>Saat menyusun</h3><ol class="number-list"><li>Mulai dari tujuan dan data yang diketahui.</li><li>Gunakan simbol Terminator pada titik Mulai dan Selesai.</li><li>Tulis satu tindakan utama pada setiap Process.</li><li>Tulis kondisi Decision sebagai pertanyaan yang dapat dijawab Ya/Tidak.</li><li>Pasang label pada setiap cabang Decision.</li><li>Pastikan setiap jalur berakhir pada output atau Selesai.</li></ol></article>
+        <article class="rule-card paper"><h3>Saat memeriksa</h3><ul class="check-list"><li>Apakah simbol sesuai isi?</li><li>Apakah arah panah mudah diikuti?</li><li>Apakah kondisi cukup spesifik?</li><li>Apakah cabang Ya dan Tidak lengkap?</li><li>Apakah jalur menghasilkan output?</li><li>Apakah kasus batas sudah diuji?</li></ul><p><strong>Review memeriksa logika karya, bukan menilai orang yang membuatnya.</strong></p></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="simulasi" aria-labelledby="simulasi-title">
+      <p class="kicker">Telusuri jalurnya</p>
+      <h2 class="section-title" id="simulasi-title">Simulasi berangkat ke sekolah.</h2>
+      <p class="section-intro">Pilih keadaan cuaca. Sistem akan menyorot jalur yang benar dari Mulai sampai Selesai.</p>
+      <div class="lab">
+        <div class="lab-head"><div><h3>Path tracer</h3><p>Objeknya dapat berubah, tetapi pola logikanya sama: input → cek kondisi → respons → output.</p></div><span class="lab-tag">Interaktif</span></div>
+        <div class="controls"><div class="field"><label for="weather">Keadaan cuaca</label><select id="weather"><option value="hujan">Hujan</option><option value="cerah">Tidak hujan</option></select></div><button class="button" id="trace-run" type="button">Telusuri jalur</button><button class="button secondary" id="trace-reset" type="button">Ulangi</button></div>
+        <div class="sim-flow" id="weather-flow" role="group" aria-label="Flowchart simulasi cuaca">
+          <div class="sim-node" data-node="mulai">Mulai</div><span class="flow-arrow" aria-hidden="true">↓</span>
+          <div class="sim-node" data-node="bersiap">Bersiap</div><span class="flow-arrow" aria-hidden="true">↓</span>
+          <div class="sim-node decision" data-node="cek-cuaca">Hujan?</div><span class="flow-arrow" aria-hidden="true">↓</span>
+          <div class="sim-branches"><div class="sim-node" data-node="perlengkapan-hujan">YA · Bawa payung / pakai jas hujan</div><div class="sim-node" data-node="langsung-berangkat">TIDAK · Langsung berangkat</div></div>
+          <span class="flow-arrow" aria-hidden="true">↓</span><div class="sim-node" data-node="berangkat">Berangkat</div><span class="flow-arrow" aria-hidden="true">↓</span><div class="sim-node" data-node="selesai">Selesai</div>
+        </div>
+        <div class="status-box" id="trace-status" aria-live="polite">Pilih cuaca, lalu tekan <strong>Telusuri jalur</strong>.</div>
+
+        <div class="symbol-check" role="group" aria-label="Latihan memilih simbol">
+          <div class="symbol-question"><label for="sq1">“Apakah stok mencukupi?” memakai simbol…</label><select id="sq1"><option value="">Pilih jawaban</option><option value="process">Process</option><option value="decision">Decision</option><option value="output">Input / Output</option></select></div>
+          <div class="symbol-question"><label for="sq2">“Tampilkan pesanan berhasil” memakai simbol…</label><select id="sq2"><option value="">Pilih jawaban</option><option value="process">Process</option><option value="decision">Decision</option><option value="output">Input / Output</option></select></div>
+        </div>
+        <div class="controls"><button class="button" id="symbol-check" type="button">Periksa simbol</button></div>
+        <p class="symbol-result" id="symbol-result" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="latihan" aria-labelledby="latihan-title">
+      <p class="kicker">Terapkan pada sistem dekat</p>
+      <h2 class="section-title" id="latihan-title">Tiga misi untuk melatih percabangan.</h2>
+      <p class="section-intro">Pilih satu misi. Tentukan input, kondisi, jalur Ya/Tidak, output, lalu gambar flowchart pada kertas atau aplikasi diagram.</p>
+      <div class="practice-grid">
+        <article class="mission paper"><span class="badge">Misi gim</span><h3>Respawn Hero</h3><p>Hero kalah. Sistem menentukan kapan hero dapat kembali ke arena.</p><ul><li>Input: sisa waktu respawn.</li><li>Kondisi: apakah timer sudah mencapai 0?</li><li>Output: tunggu atau kembali ke arena.</li></ul></article>
+        <article class="mission paper"><span class="badge">Misi aplikasi</span><h3>Cari Driver</h3><p>Pengguna memesan perjalanan dan sistem memeriksa ketersediaan driver.</p><ul><li>Input: status driver.</li><li>Kondisi: apakah ada driver tersedia?</li><li>Output: driver ditemukan atau cari lagi.</li></ul></article>
+        <article class="mission paper"><span class="badge">Misi media</span><h3>Unggah Video</h3><p>Pengguna ingin mengunggah video ke aplikasi.</p><ul><li>Input: status login.</li><li>Kondisi: apakah pengguna sudah login?</li><li>Output: unggah dimulai atau minta login.</li></ul></article>
+      </div>
+      <div class="review-box soft-panel"><h3>Checklist review 6 titik</h3><div class="review-grid"><span>1 · Awal dan akhir</span><span>2 · Simbol sesuai isi</span><span>3 · Panah dapat diikuti</span><span>4 · Kondisi jelas</span><span>5 · Cabang lengkap</span><span>6 · Output setiap jalur</span></div></div>
+    </section>
+
+    <section class="section wrap" id="kuis" aria-labelledby="kuis-title">
+      <p class="kicker">Cek pemahaman</p>
+      <h2 class="section-title" id="kuis-title">Kuis Algoritma dan Flowchart.</h2>
+      <form id="quiz-form">
+        <div class="quiz-grid">
+          <article class="question soft-panel" data-explanation="Decision digunakan untuk memeriksa kondisi dan membagi jalur."><span class="question-number">SOAL 01</span><h3>Simbol untuk memeriksa kondisi adalah…</h3><label class="option"><input type="radio" name="q0" value="a"> Process</label><label class="option"><input type="radio" name="q0" value="b"> Decision</label><label class="option"><input type="radio" name="q0" value="c"> Connector</label><p class="feedback" aria-live="polite"></p></article>
+          <article class="question soft-panel" data-explanation="Algoritma harus berhenti setelah sejumlah langkah yang terbatas."><span class="question-number">SOAL 02</span><h3>“Terbatas” pada algoritma berarti…</h3><label class="option"><input type="radio" name="q1" value="a"> memiliki akhir dan tidak berjalan selamanya</label><label class="option"><input type="radio" name="q1" value="b"> hanya boleh tiga langkah</label><label class="option"><input type="radio" name="q1" value="c"> tidak boleh memakai kondisi</label><p class="feedback" aria-live="polite"></p></article>
+          <article class="question soft-panel" data-explanation="Cabang Decision perlu diberi label agar jalur kondisi dapat dibedakan."><span class="question-number">SOAL 03</span><h3>Label yang lazim pada dua cabang Decision adalah…</h3><label class="option"><input type="radio" name="q2" value="a"> Atas / Bawah</label><label class="option"><input type="radio" name="q2" value="b"> Masuk / Keluar</label><label class="option"><input type="radio" name="q2" value="c"> Ya / Tidak</label><p class="feedback" aria-live="polite"></p></article>
+          <article class="question soft-panel" data-explanation="Input / Output dipakai untuk menerima data atau menampilkan hasil."><span class="question-number">SOAL 04</span><h3>Langkah “Tampilkan status pesanan” menggunakan…</h3><label class="option"><input type="radio" name="q3" value="a"> Input / Output</label><label class="option"><input type="radio" name="q3" value="b"> Terminator</label><label class="option"><input type="radio" name="q3" value="c"> Flowline</label><p class="feedback" aria-live="polite"></p></article>
+          <article class="question soft-panel" data-explanation="Kasus batas memeriksa nilai tepat pada batas kondisi, misalnya saldo sama dengan harga."><span class="question-number">SOAL 05</span><h3>Gold = 500 dan harga = 500 adalah contoh…</h3><label class="option"><input type="radio" name="q4" value="a"> data tanpa hasil</label><label class="option"><input type="radio" name="q4" value="b"> kasus batas</label><label class="option"><input type="radio" name="q4" value="c"> flowline</label><p class="feedback" aria-live="polite"></p></article>
+          <article class="question soft-panel" data-explanation="Tujuan review adalah menemukan masalah pada alur dan memberi dasar perbaikan."><span class="question-number">SOAL 06</span><h3>Review flowchart seharusnya berfokus pada…</h3><label class="option"><input type="radio" name="q5" value="a"> siapa yang membuat</label><label class="option"><input type="radio" name="q5" value="b"> warna favorit</label><label class="option"><input type="radio" name="q5" value="c"> ketepatan logika dan kelengkapan jalur</label><p class="feedback" aria-live="polite"></p></article>
+        </div>
+        <div class="quiz-actions"><button class="button" type="submit" id="quiz-submit">Periksa jawaban</button><button class="button secondary" type="button" id="quiz-reset">Ulangi kuis</button></div>
+        <div class="score" id="quiz-result" aria-live="polite"></div><p id="best-score">Skor terbaik pada perangkat ini: belum ada.</p>
+      </form>
+    </section>
+
+    <section class="section wrap" id="rangkuman" aria-labelledby="rangkuman-title">
+      <p class="kicker">Bawa pulang gagasannya</p>
+      <h2 class="section-title" id="rangkuman-title">Rangkuman.</h2>
+      <div class="summary-grid">
+        <article class="summary-card soft-panel"><h3>Inti materi</h3><ul class="check-list"><li>Algoritma adalah langkah jelas, berurutan, terbatas, dan dapat diuji.</li><li>Flowchart menggambarkan algoritma melalui simbol dan panah.</li><li>Decision memisahkan alur berdasarkan kondisi.</li><li>Setiap cabang harus diberi label dan mencapai hasil.</li><li>Pengujian memakai lebih dari satu data, termasuk kasus batas.</li></ul></article>
+        <article class="summary-card paper"><h3>Ingat saat membuat</h3><p>Mulai dari logika, bukan dari bentuk. Tuliskan input, proses, kondisi, respons, dan output lebih dahulu. Setelah itu, pilih simbol yang sesuai dan telusuri semua jalur.</p><p><strong>Flowchart yang baik dapat dibaca orang lain tanpa harus menebak maksud pembuatnya.</strong></p></article>
+      </div>
+      <div class="next-card soft-panel"><a class="button secondary" href="../berpikir-komputasional/">← Berpikir Komputasional</a><div><p class="kicker">Materi berikutnya</p><h3>Ubah alur visual menjadi pseudocode.</h3></div><a class="button" href="../algoritma-pseudocode/">Lanjut ke Pseudocode →</a></div>
+    </section>
+  </main>
+
+  <footer><p>Media Belajar Mandiri · Algoritma dan Flowchart</p><p><strong>Aflahul Mukmin, S.Kom.</strong></p><small>Dibuat untuk pembelajaran mandiri murid dan pembelajaran Informatika kelas X PPLG/RPL · <a href="../../">Ruang Belajar Informatika</a></small></footer>
+
+  <script id="flow-core">
+    (() => {
+      'use strict';
+      function traceWeather(weather) {
+        const commonStart = ['mulai', 'bersiap', 'cek-cuaca'];
+        const branch = weather === 'hujan' ? 'perlengkapan-hujan' : 'langsung-berangkat';
+        return [...commonStart, branch, 'berangkat', 'selesai'];
+      }
+      function symbolFor(kind) {
+        const symbols = { awal: 'terminator', akhir: 'terminator', input: 'input-output', output: 'input-output', tindakan: 'process', kondisi: 'decision', arah: 'flowline', penghubung: 'connector' };
+        return symbols[kind] || null;
+      }
+      function gradeQuiz(answers, correctAnswers) {
+        const details = correctAnswers.map((answer, index) => answers[index] === answer);
+        return { score: details.filter(Boolean).length, total: correctAnswers.length, answered: answers.filter(Boolean).length, details };
+      }
+      globalThis.FlowMedia = Object.freeze({ traceWeather, symbolFor, gradeQuiz });
+    })();
+  </script>
+  <script>
+    (() => {
+      'use strict';
+      const api = globalThis.FlowMedia;
+      const byId = (id) => document.getElementById(id);
+      const progressBar = document.querySelector('.progress span');
+      const storageKey = 'informatika-flowchart-progress-v1';
+      const state = (() => { try { return JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { return {}; } })();
+      const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {} };
+
+      function setupTracer() {
+        const nodes = [...document.querySelectorAll('[data-node]')];
+        const status = byId('trace-status');
+        const clear = () => nodes.forEach((node) => node.classList.remove('active'));
+        byId('trace-run').addEventListener('click', () => {
+          clear();
+          const weather = byId('weather').value;
+          const path = api.traceWeather(weather);
+          path.forEach((id) => document.querySelector(`[data-node="${id}"]`)?.classList.add('active'));
+          status.textContent = weather === 'hujan'
+            ? 'Kondisi bernilai Ya. Jalur melewati langkah membawa payung atau memakai jas hujan, kemudian berangkat.'
+            : 'Kondisi bernilai Tidak. Jalur langsung menuju berangkat tanpa perlengkapan hujan.';
+        });
+        byId('trace-reset').addEventListener('click', () => { clear(); byId('weather').value = 'hujan'; status.innerHTML = 'Pilih cuaca, lalu tekan <strong>Telusuri jalur</strong>.'; });
+      }
+
+      function setupSymbolCheck() {
+        byId('symbol-check').addEventListener('click', () => {
+          const first = byId('sq1').value;
+          const second = byId('sq2').value;
+          const score = Number(first === 'decision') + Number(second === 'output');
+          byId('symbol-result').textContent = score === 2 ? '2/2 tepat. Kondisi memakai Decision dan hasil memakai Input / Output.' : `${score}/2 tepat. Ingat: pertanyaan kondisi memakai Decision; menampilkan hasil memakai Input / Output.`;
+        });
+      }
+
+      function setupQuiz() {
+        const form = byId('quiz-form');
+        const correct = ['b', 'a', 'c', 'a', 'b', 'c'];
+        const cards = [...form.querySelectorAll('.question')];
+        const best = byId('best-score');
+        const showBest = () => { best.textContent = Number.isFinite(state.bestScore) ? `Skor terbaik pada perangkat ini: ${state.bestScore} dari ${correct.length}.` : 'Skor terbaik pada perangkat ini: belum ada.'; };
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const answers = correct.map((_, index) => form.elements[`q${index}`].value);
+          const result = api.gradeQuiz(answers, correct);
+          cards.forEach((card, index) => {
+            card.classList.toggle('correct', result.details[index]);
+            card.classList.toggle('incorrect', !result.details[index]);
+            card.querySelector('.feedback').textContent = result.details[index] ? `Benar. ${card.dataset.explanation}` : `${answers[index] ? 'Belum tepat.' : 'Belum dijawab.'} ${card.dataset.explanation}`;
+          });
+          byId('quiz-result').innerHTML = `<strong>${result.score} dari ${result.total} benar.</strong><br>${result.total - result.answered ? `${result.total - result.answered} soal belum dijawab. ` : ''}Baca umpan balik pada setiap soal, lalu perbaiki jawaban.`;
+          if (!Number.isFinite(state.bestScore) || result.score > state.bestScore) { state.bestScore = result.score; save(); }
+          showBest();
+        });
+        byId('quiz-reset').addEventListener('click', () => { form.reset(); cards.forEach((card) => { card.classList.remove('correct', 'incorrect'); card.querySelector('.feedback').textContent = ''; }); byId('quiz-result').textContent = ''; form.querySelector('input').focus(); });
+        showBest();
+      }
+
+      function setupProgress() {
+        let queued = false;
+        const update = () => { const available = document.documentElement.scrollHeight - innerHeight; progressBar.style.width = `${available > 0 ? Math.min(100, Math.max(0, scrollY / available * 100)) : 0}%`; queued = false; };
+        addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+        update();
+        if (!('IntersectionObserver' in window)) return;
+        const links = [...document.querySelectorAll('.nav-scroll a')];
+        const observer = new IntersectionObserver((entries) => { const visible = entries.filter((entry) => entry.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0]; if (!visible) return; links.forEach((link) => { if (link.getAttribute('href') === `#${visible.target.id}`) link.setAttribute('aria-current','true'); else link.removeAttribute('aria-current'); }); }, { rootMargin: '-20% 0px -65% 0px', threshold: [.1,.4] });
+        ['konsep','simbol','aturan','simulasi','latihan','kuis','rangkuman'].forEach((id) => observer.observe(byId(id)));
+      }
+      function init() { setupTracer(); setupSymbolCheck(); setupQuiz(); setupProgress(); }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    })();
+  </script>
+</body>
+</html>
