@@ -6,6 +6,8 @@
   <meta name="description" content="Media belajar mandiri Berpikir Komputasional untuk kelas X: fondasi, searching, sorting, stack, dan queue.">
   <meta name="theme-color" content="#173a63">
   <title>Berpikir Komputasional — Media Belajar Mandiri Kelas X</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/material-shell.css">
   <style>
     :root {
       color-scheme: light;
@@ -1070,7 +1072,8 @@
     }
   </style>
 </head>
-<body>
+<body data-base="../.." data-page="material">
+  <div data-site-header></div>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
     <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
     <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
@@ -1082,7 +1085,6 @@
     <symbol id="icon-queue" viewBox="0 0 24 24"><path d="M4 7h12M4 12h12M4 17h12"/><path d="m17 4 3 3-3 3M17 14l3 3-3 3"/></symbol>
     <symbol id="icon-trend" viewBox="0 0 24 24"><path d="M4 17 10 11l4 4 6-8"/><path d="M15 7h5v5"/></symbol>
   </svg>
-  <a class="skip-link" href="#konten-utama">Lewati navigasi</a>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
 
   <nav class="site-nav" aria-label="Navigasi materi">
@@ -1103,7 +1105,7 @@
     </div>
   </nav>
 
-  <main id="konten-utama">
+  <main id="konten">
     <header class="hero" id="beranda">
       <div>
         <p class="eyebrow">Informatika kelas X · belajar mandiri</p>
@@ -1604,11 +1606,7 @@
     </section>
   </main>
 
-  <footer>
-    <p>Media Belajar Mandiri · Berpikir Komputasional · Informatika Kelas X</p>
-    <p><strong>Aflahul Mukmin, S.Kom.</strong></p>
-    <p>Dibuat untuk pembelajaran mandiri murid dan pembelajaran kelas X PPLG/RPL · <a href="../../">Ruang Belajar Informatika</a></p>
-  </footer>
+  <div data-site-footer></div>
 
   <script id="media-core">
     (() => {
@@ -2055,5 +2053,6 @@
       else init();
     })();
   </script>
+  <script type="module" src="../../assets/js/site.js"></script>
 </body>
 </html>

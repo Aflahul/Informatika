@@ -1,0 +1,39 @@
+.rbi-skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 8px;
+  left: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transform: translateY(-160%);
+  color: #fff;
+  background: var(--navy);
+}
+.rbi-skip-link:focus { transform: translateY(0); }
+.rbi-header {
+  position: sticky;
+  z-index: 80;
+  top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .55);
+  background: rgba(238, 233, 222, .92);
+  box-shadow: 0 9px 24px rgba(73, 63, 48, .12);
+  backdrop-filter: blur(14px);
+}
+.rbi-nav { width: min(calc(100% - 28px), var(--content)); min-height: 74px; margin: auto; display: flex; align-items: center; gap: 18px; }
+.rbi-brand { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: -.025em; text-decoration: none; }
+.rbi-brand-mark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(145deg, #215b76, #103c54);
+  box-shadow: 6px 6px 13px rgba(53, 66, 72, .25), -5px -5px 12px #fff;
+  font-size: .8rem;
+}
+.rbi-menu-toggle { display: none; margin-left: auto; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; color: var(--navy); background: var(--paper); cursor: pointer; }
+.rbi-menu { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.rbi-menu a { min-height: 44px; padding: 9px 13px; display: inline-flex; align-items: center; border-radius: 13px; color: var(--muted); font-size: .9rem; font-weight: 760; text-decoration: none; }
+.rbi-menu a:hover, .rbi-menu a[aria-current="page"] { color: var(--navy); background: #e7e1d6; box-shadow: inset 3px 3px 7px rgba(86, 77, 62, .16), inset -3px -3px 7px #fff; }

@@ -1,301 +1,68 @@
-<!DOCTYPE html>
-<html lang="id" data-theme="portal">
+<!doctype html>
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portal media pembelajaran mandiri Informatika kelas X PPLG/RPL oleh Aflahul Mukmin, S.Kom.">
   <meta name="theme-color" content="#17465f">
   <title>Ruang Belajar Informatika — Kelas X PPLG/RPL</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #173649;
-      --muted: #526b78;
-      --navy: #17465f;
-      --navy-deep: #0e3349;
-      --cream: #eee9de;
-      --paper: #faf7ef;
-      --coral: #dd705e;
-      --amber: #e9b84d;
-      --teal: #348b86;
-      --purple: #665b9a;
-      --line: rgba(23,54,73,.14);
-      --shadow: rgba(69,63,51,.21);
-      --highlight: rgba(255,255,255,.88);
-      --content: 1160px;
-      --radius: 28px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 2%, rgba(255,255,255,.85), transparent 26rem),
-        radial-gradient(circle at 95% 30%, rgba(52,139,134,.11), transparent 24rem),
-        linear-gradient(145deg, #f2ede3, #e4ded2);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
-    a { color: inherit; }
-    button { font: inherit; }
-    :focus-visible { outline: 3px solid #9e3d30; outline-offset: 4px; }
-    .skip-link { position: fixed; z-index: 999; top: 8px; left: 8px; padding: 10px 14px; border-radius: 10px; transform: translateY(-160%); color: white; background: var(--navy); }
-    .skip-link:focus { transform: translateY(0); }
-
-    .site-nav {
-      position: sticky;
-      z-index: 50;
-      top: 0;
-      border-bottom: 1px solid rgba(255,255,255,.55);
-      background: rgba(238,233,222,.88);
-      box-shadow: 0 9px 24px rgba(73,63,48,.12);
-      backdrop-filter: blur(14px);
-    }
-    .nav-inner { width: min(calc(100% - 28px), var(--content)); min-height: 74px; margin: auto; display: flex; align-items: center; gap: 18px; }
-    .brand { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: -.025em; text-decoration: none; }
-    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 14px; color: white; background: linear-gradient(145deg, #215b76, #103c54); box-shadow: 6px 6px 13px rgba(53,66,72,.25), -5px -5px 12px white; font-size: .8rem; }
-    .nav-links { margin-left: auto; display: flex; gap: 8px; }
-    .nav-links a { min-height: 44px; padding: 9px 13px; display: inline-flex; align-items: center; border-radius: 13px; color: var(--muted); font-size: .9rem; font-weight: 750; text-decoration: none; }
-    .nav-links a:hover { color: var(--navy); background: #e7e1d6; box-shadow: inset 3px 3px 7px rgba(86,77,62,.16), inset -3px -3px 7px white; }
-
-    .wrap { width: min(calc(100% - 32px), var(--content)); margin-inline: auto; }
-    .hero { min-height: min(790px, calc(100svh - 74px)); padding: clamp(60px, 8vw, 104px) 0 80px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(330px, .95fr); gap: clamp(38px, 7vw, 86px); align-items: center; }
-    .eyebrow { margin: 0 0 20px; display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid rgba(255,255,255,.76); border-radius: 999px; color: var(--navy); background: rgba(255,255,255,.4); box-shadow: 4px 4px 10px var(--shadow), -4px -4px 10px white; font-size: .76rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px rgba(221,112,94,.18); }
-    h1, h2, h3 { line-height: 1.12; }
-    h1 { margin: 0; max-width: 720px; color: var(--navy-deep); font-size: clamp(3.15rem, 7vw, 6.7rem); font-weight: 950; letter-spacing: -.07em; }
-    h1 span { display: block; color: transparent; -webkit-text-stroke: 2px var(--navy-deep); font-size: .63em; }
-    .hero-lead { max-width: 680px; margin: 24px 0 0; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.24rem); }
-    .creator-line { margin: 28px 0 0; display: flex; align-items: center; gap: 13px; color: var(--navy); font-weight: 760; }
-    .creator-avatar { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--coral); box-shadow: 5px 6px 12px rgba(69,60,50,.22), -5px -5px 12px white; font-size: .82rem; font-weight: 900; }
-    .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .button { min-height: 48px; padding: 12px 18px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid rgba(255,255,255,.7); border-radius: 15px; color: white; background: linear-gradient(145deg, #215a73, #113b52); box-shadow: 7px 7px 15px rgba(71,64,53,.23), -6px -6px 14px rgba(255,255,255,.82); font-weight: 820; text-decoration: none; }
-    .button.secondary { color: var(--navy); background: linear-gradient(145deg, #f8f3e9, #ddd6ca); }
-    .button:active { box-shadow: inset 4px 4px 9px rgba(18,49,66,.28), inset -3px -3px 8px rgba(255,255,255,.45); transform: translateY(1px); }
-
-    .desk-scene { position: relative; min-height: 500px; display: grid; place-items: center; }
-    .binder { position: relative; width: min(100%, 430px); min-height: 450px; padding: 34px 30px 30px 48px; transform: rotate(2deg); border: 1px solid rgba(255,255,255,.78); border-radius: 15px 35px 35px 15px; background: var(--paper); box-shadow: 22px 24px 42px rgba(68,57,42,.24), -18px -18px 36px rgba(255,255,255,.8); }
-    .binder::before { content: ""; position: absolute; inset: 0 auto 0 22px; width: 5px; background: repeating-linear-gradient(#b6bbc0 0 14px, transparent 14px 34px); }
-    .binder-tab { position: absolute; right: -26px; width: 72px; height: 46px; border-radius: 0 15px 15px 0; background: var(--coral); box-shadow: 6px 7px 12px rgba(69,57,40,.2); }
-    .binder-tab.one { top: 85px; }
-    .binder-tab.two { top: 150px; background: var(--amber); }
-    .binder-tab.three { top: 215px; background: var(--teal); }
-    .binder h2 { margin: 12px 0 8px; color: var(--navy); font-size: 2rem; letter-spacing: -.04em; }
-    .binder p { margin: 0; color: var(--muted); }
-    .mini-path { margin-top: 30px; display: grid; gap: 13px; }
-    .mini-card { min-height: 78px; padding: 15px 17px; display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: center; border: 1px solid rgba(23,54,73,.08); border-radius: 15px; background: #f1ece2; box-shadow: 5px 6px 11px rgba(90,77,57,.14), -4px -4px 9px white; }
-    .mini-card i { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: white; background: var(--navy); font-style: normal; font-weight: 900; }
-    .mini-card:nth-child(2) i { background: var(--teal); }
-    .mini-card:nth-child(3) i { background: var(--purple); }
-    .pencil { position: absolute; z-index: 3; right: 5%; bottom: 2%; width: 210px; height: 20px; transform: rotate(-35deg); border-radius: 4px; background: linear-gradient(90deg, #e0b15a 0 78%, #d8d5ca 78% 88%, #df7f76 88%); box-shadow: 7px 8px 11px rgba(66,54,38,.22); }
-
-    .section { padding: clamp(76px, 9vw, 118px) 0; }
-    .section-kicker { margin: 0 0 10px; color: #9e3d30; font-size: .77rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
-    .section-title { max-width: 840px; margin: 0; color: var(--navy-deep); font-size: clamp(2.2rem, 5vw, 4.25rem); font-weight: 930; letter-spacing: -.05em; }
-    .section-intro { max-width: 760px; margin: 18px 0 0; color: var(--muted); font-size: 1.08rem; }
-    .catalog { margin-top: 46px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .material-card { position: relative; min-height: 430px; padding: 28px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255,255,255,.74); border-radius: var(--radius); background: linear-gradient(145deg, #f4efe6, #ddd6ca); box-shadow: 13px 14px 27px rgba(79,68,52,.19), -10px -10px 24px rgba(255,255,255,.78); }
-    .material-card::after { content: ""; position: absolute; inset: auto -36px -52px auto; width: 150px; height: 150px; border-radius: 50%; opacity: .13; background: var(--card-accent); box-shadow: inset 10px 10px 18px rgba(0,0,0,.17), inset -8px -8px 18px rgba(255,255,255,.6); }
-    .material-card.bk { --card-accent: #1c4c70; }
-    .material-card.flow { --card-accent: #287e77; }
-    .material-card.pseudo { --card-accent: #665b9a; }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .material-number { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 19px; color: white; background: var(--card-accent); box-shadow: 6px 7px 13px rgba(55,61,64,.25), -5px -5px 12px white; font-weight: 930; }
-    .status { padding: 7px 11px; border-radius: 999px; color: #1e5e46; background: #dcebdd; box-shadow: inset 2px 2px 5px rgba(75,98,76,.14), inset -2px -2px 5px white; font-size: .74rem; font-weight: 900; }
-    .material-card h3 { margin: 28px 0 12px; color: var(--card-accent); font-size: 1.72rem; letter-spacing: -.035em; }
-    .material-card p { margin: 0; color: var(--muted); }
-    .topics { margin: 22px 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-    .topics li { padding: 6px 9px; border-radius: 9px; color: var(--ink); background: rgba(255,255,255,.44); box-shadow: inset 2px 2px 5px rgba(87,76,59,.12), inset -2px -2px 5px white; font-size: .78rem; font-weight: 720; }
-    .card-link { position: relative; z-index: 2; min-height: 48px; margin-top: auto; padding: 12px 15px; display: inline-flex; align-items: center; justify-content: space-between; border-radius: 14px; color: white; background: var(--card-accent); box-shadow: 6px 7px 13px rgba(70,63,53,.2), -5px -5px 11px white; font-weight: 820; text-decoration: none; }
-    .card-link span { font-size: 1.3rem; }
-
-    .path-board { margin-top: 46px; padding: clamp(28px, 5vw, 50px); display: grid; grid-template-columns: .78fr 1.22fr; gap: 42px; border: 1px solid rgba(255,255,255,.75); border-radius: 34px; background: #e4ddd1; box-shadow: inset 8px 8px 18px rgba(91,79,61,.17), inset -8px -8px 18px rgba(255,255,255,.78); }
-    .path-board h3 { margin: 0; color: var(--navy); font-size: 1.8rem; }
-    .path-board p { color: var(--muted); }
-    .path-list { margin: 0; padding: 0; display: grid; gap: 16px; list-style: none; counter-reset: path; }
-    .path-list li { position: relative; min-height: 78px; padding: 16px 18px 16px 76px; display: flex; flex-direction: column; justify-content: center; border-radius: 17px; background: var(--paper); box-shadow: 7px 8px 15px rgba(82,70,53,.15), -5px -5px 12px rgba(255,255,255,.7); counter-increment: path; }
-    .path-list li::before { content: counter(path, decimal-leading-zero); position: absolute; left: 17px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: white; background: var(--navy); font-size: .78rem; font-weight: 900; }
-    .path-list li:nth-child(2)::before { background: var(--teal); }
-    .path-list li:nth-child(3)::before { background: var(--purple); }
-    .path-list strong { color: var(--ink); }
-    .path-list small { color: var(--muted); }
-
-    .credit-panel { margin: 0 auto clamp(80px, 9vw, 120px); padding: clamp(28px, 5vw, 50px); display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; border-left: 8px solid var(--coral); border-radius: 0 26px 26px 0; background: rgba(250,247,239,.66); box-shadow: 10px 12px 23px rgba(82,69,50,.16); }
-    .credit-seal { width: 82px; height: 82px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--navy); box-shadow: 7px 8px 16px rgba(48,59,64,.25), -6px -6px 14px white; font-size: 1.1rem; font-weight: 950; }
-    .credit-panel h2 { margin: 0; color: var(--navy); font-size: 1.55rem; }
-    .credit-panel p { margin: 7px 0 0; color: var(--muted); }
-    footer { padding: 28px 16px; color: #dfe9ee; background: var(--navy-deep); text-align: center; }
-    footer p { margin: 4px 0; }
-    footer small { color: #b8cad2; }
-
-    [data-reveal] { opacity: 1; transform: none; transition: transform .24s ease; }
-    [data-reveal]:hover { transform: translateY(-3px); }
-
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      .desk-scene { min-height: 450px; }
-      .catalog { grid-template-columns: 1fr 1fr; }
-      .material-card:last-child { grid-column: 1 / -1; }
-      .path-board { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 620px) {
-      .nav-links a:first-child { display: none; }
-      .brand span:last-child { display: none; }
-      .hero { padding-top: 48px; }
-      h1 { font-size: clamp(2.75rem, 15vw, 4.4rem); }
-      .desk-scene { min-height: 390px; }
-      .binder { width: calc(100% - 52px); min-height: 390px; padding: 28px 22px 24px 42px; }
-      .pencil { display: none; }
-      .catalog { grid-template-columns: 1fr; }
-      .material-card:last-child { grid-column: auto; }
-      .credit-panel { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      [data-reveal] { opacity: 1; transform: none; }
-    }
-    @media print {
-      .site-nav, .hero-actions { display: none; }
-      body { background: white; }
-      .hero { min-height: auto; }
-      .material-card, .path-board, .credit-panel { box-shadow: none; break-inside: avoid; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
-  <nav class="site-nav" aria-label="Navigasi utama">
-    <div class="nav-inner">
-      <a class="brand" href="#beranda" aria-label="Ruang Belajar Informatika, kembali ke beranda">
-        <span class="brand-mark" aria-hidden="true">RBI</span>
-        <span>Ruang Belajar Informatika</span>
-      </a>
-      <div class="nav-links">
-        <a href="#materi">Daftar materi</a>
-        <a href="#alur">Alur belajar</a>
-      </div>
-    </div>
-  </nav>
+<body data-base="." data-page="home" data-material-limit="3">
+  <div data-site-header></div>
 
-  <main id="konten">
-    <section class="hero wrap" id="beranda">
+  <main class="rbi-main" id="konten">
+    <section class="rbi-hero rbi-wrap" aria-labelledby="hero-title">
       <div>
-        <p class="eyebrow">Portal belajar mandiri · Kelas X</p>
-        <h1>Ruang Belajar <span>INFORMATIKA</span></h1>
-        <p class="hero-lead">Tempat murid kelas X PPLG/RPL mempelajari konsep Informatika secara bertahap, mencoba simulasi, memeriksa pemahaman, dan kembali belajar kapan saja.</p>
-        <div class="creator-line">
-          <span class="creator-avatar" aria-hidden="true">AM</span>
+        <p class="rbi-eyebrow">Portal belajar mandiri · Kelas X</p>
+        <h1 id="hero-title">Ruang Belajar <span>INFORMATIKA</span></h1>
+        <p class="rbi-hero-copy">Pelajari konsep Informatika secara bertahap, coba simulasi, periksa pemahaman, dan kembali belajar kapan saja.</p>
+        <div class="rbi-author">
+          <span class="rbi-avatar" aria-hidden="true">AM</span>
           <span>Dikembangkan oleh <strong>Aflahul Mukmin, S.Kom.</strong></span>
         </div>
-        <div class="hero-actions">
-          <a class="button" href="#materi">Pilih materi <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="#alur">Lihat urutan belajar</a>
+        <div class="rbi-actions">
+          <a class="rbi-button" href="materi/">Jelajahi materi <span aria-hidden="true">→</span></a>
+          <a class="rbi-button secondary" href="about/">Tentang pengembang</a>
         </div>
       </div>
 
-      <div class="desk-scene" role="img" aria-label="Ilustrasi binder berisi tiga materi Informatika">
-        <div class="binder">
-          <span class="binder-tab one" aria-hidden="true"></span>
-          <span class="binder-tab two" aria-hidden="true"></span>
-          <span class="binder-tab three" aria-hidden="true"></span>
-          <p class="section-kicker">Buku kerja digital</p>
-          <h2>Belajar satu konsep, lalu praktikkan.</h2>
-          <p>Tidak perlu menyelesaikan semuanya sekaligus.</p>
-          <div class="mini-path">
-            <div class="mini-card"><i>01</i><span><strong>Pahami masalah</strong><br><small>Lihat bagian yang penting.</small></span></div>
-            <div class="mini-card"><i>02</i><span><strong>Susun solusi</strong><br><small>Buat alur yang dapat diikuti.</small></span></div>
-            <div class="mini-card"><i>03</i><span><strong>Uji dan perbaiki</strong><br><small>Gunakan data, bukan tebakan.</small></span></div>
-          </div>
-        </div>
-        <span class="pencil" aria-hidden="true"></span>
-      </div>
-    </section>
-
-    <section class="section wrap" id="materi" aria-labelledby="materi-title">
-      <p class="section-kicker">Materi yang tersedia</p>
-      <h2 class="section-title" id="materi-title">Pilih ruang belajar yang dibutuhkan.</h2>
-      <p class="section-intro">Setiap halaman dapat dibaca mandiri. Simulasi dan kuis tersedia untuk membantu murid mengecek pemahaman, bukan sekadar menghafal istilah.</p>
-
-      <div class="catalog">
-        <article class="material-card bk" data-reveal>
-          <div class="card-top"><span class="material-number">01</span><span class="status">Tersedia</span></div>
-          <h3>Berpikir Komputasional</h3>
-          <p>Pelajari cara memecah masalah, mengenali pola, memilih informasi penting, dan menyusun langkah solusi.</p>
-          <ul class="topics"><li>Dekomposisi</li><li>Pola</li><li>Abstraksi</li><li>Algoritma</li><li>Searching</li><li>Sorting</li><li>Stack &amp; Queue</li></ul>
-          <a class="card-link" href="materi/berpikir-komputasional/">Buka materi <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="material-card flow" data-reveal>
-          <div class="card-top"><span class="material-number">02</span><span class="status">Tersedia</span></div>
-          <h3>Algoritma dan Flowchart</h3>
-          <p>Ubah langkah penyelesaian menjadi diagram alir yang jelas, termasuk ketika sistem harus memilih jalur.</p>
-          <ul class="topics"><li>Algoritma</li><li>Simbol</li><li>Flowline</li><li>Decision</li><li>Ya / Tidak</li><li>Pengujian jalur</li></ul>
-          <a class="card-link" href="materi/algoritma-flowchart/">Buka materi <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="material-card pseudo" data-reveal>
-          <div class="card-top"><span class="material-number">03</span><span class="status">Tersedia</span></div>
-          <h3>Algoritma dan Pseudocode</h3>
-          <p>Tuliskan logika flowchart dalam notasi teks yang terstruktur dan lebih dekat dengan kode program.</p>
-          <ul class="topics"><li>START–END</li><li>INPUT</li><li>Proses</li><li>OUTPUT</li><li>IF–ELSE</li><li>Data uji</li></ul>
-          <a class="card-link" href="materi/algoritma-pseudocode/">Buka materi <span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="alur" aria-labelledby="alur-title">
-      <p class="section-kicker">Urutan yang disarankan</p>
-      <h2 class="section-title" id="alur-title">Dari cara berpikir menuju cara menuliskan solusi.</h2>
-      <div class="path-board" data-reveal>
-        <div>
-          <h3>Alur belajar tidak mengunci.</h3>
-          <p>Mulai dari materi pertama jika konsepnya masih baru. Jika hanya ingin mengulang simbol atau notasi, murid dapat langsung membuka materi yang dibutuhkan.</p>
-          <p><strong>Prinsipnya:</strong> pahami logikanya, representasikan alurnya, lalu uji hasilnya.</p>
-        </div>
-        <ol class="path-list">
-          <li><strong>Berpikir Komputasional</strong><small>Membangun cara melihat dan memecahkan masalah.</small></li>
-          <li><strong>Algoritma dan Flowchart</strong><small>Menampilkan langkah dan pilihan dalam bentuk visual.</small></li>
-          <li><strong>Algoritma dan Pseudocode</strong><small>Menuliskan logika secara terstruktur mendekati kode.</small></li>
+      <div class="rbi-visual" role="img" aria-label="Tiga tahap belajar Informatika">
+        <p class="rbi-kicker">Jalur belajar</p>
+        <h2>Pahami logika, representasikan, lalu uji.</h2>
+        <ol class="rbi-mini-list">
+          <li><b>01</b><span><strong>Pahami masalah</strong><br><small>Temukan informasi dan tujuan penting.</small></span></li>
+          <li><b>02</b><span><strong>Susun solusi</strong><br><small>Buat alur yang dapat dijelaskan.</small></span></li>
+          <li><b>03</b><span><strong>Uji dan perbaiki</strong><br><small>Gunakan data, bukan tebakan.</small></span></li>
         </ol>
       </div>
     </section>
 
-    <aside class="credit-panel wrap" aria-label="Informasi pembuat">
-      <span class="credit-seal" aria-hidden="true">AM</span>
-      <div>
-        <h2>Aflahul Mukmin, S.Kom.</h2>
-        <p>Media ini dibuat untuk membantu proses pembelajaran mandiri murid dan pembelajaran Informatika kelas X Program Keahlian PPLG/RPL.</p>
+    <section class="rbi-section rbi-wrap" aria-labelledby="materi-title">
+      <p class="rbi-kicker">Materi terbaru</p>
+      <h2 class="rbi-title" id="materi-title">Mulai dari ruang belajar yang dibutuhkan.</h2>
+      <p class="rbi-lead">Setiap materi dapat dipelajari mandiri dan dilengkapi simulasi atau kuis untuk membantu mengecek pemahaman.</p>
+      <div class="rbi-catalog" data-material-catalog></div>
+      <div class="rbi-actions">
+        <a class="rbi-button secondary" href="materi/">Lihat semua materi</a>
       </div>
-    </aside>
+    </section>
+
+    <section class="rbi-section compact rbi-wrap">
+      <div class="rbi-panel rbi-grid-2" data-reveal>
+        <div>
+          <p class="rbi-kicker">Belajar fleksibel</p>
+          <h2 class="rbi-title medium">Satu portal, jalur yang terus berkembang.</h2>
+        </div>
+        <div>
+          <p class="rbi-lead">Materi disusun berurutan, tetapi tidak mengunci. Murid dapat memulai dari fondasi atau langsung membuka topik yang perlu diulang.</p>
+          <p><strong>Urutan yang disarankan:</strong> Berpikir Komputasional → Flowchart → Pseudocode.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p><strong>Ruang Belajar Informatika</strong></p>
-    <small>Media pembelajaran mandiri kelas X PPLG/RPL · Aflahul Mukmin, S.Kom.</small>
-  </footer>
-
-  <script>
-    (() => {
-      'use strict';
-      const items = document.querySelectorAll('[data-reveal]');
-      if (!('IntersectionObserver' in window)) {
-        items.forEach((item) => item.classList.add('visible'));
-        return;
-      }
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: .12 });
-      items.forEach((item) => observer.observe(item));
-    })();
-  </script>
+  <div data-site-footer></div>
+  <script type="module" src="assets/js/site.js"></script>
 </body>
 </html>

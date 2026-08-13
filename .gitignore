@@ -1,0 +1,6 @@
+# Dokumentasi pengembangan lokal dan catatan task
+/docs/internal/
+
+# Artefak lokal
+.DS_Store
+Thumbs.db

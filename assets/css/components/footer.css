@@ -1,0 +1,6 @@
+.rbi-footer { padding: 42px 16px; color: #dfe9ee; background: var(--navy-deep); }
+.rbi-footer-inner { width: min(100%, var(--content)); margin: auto; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
+.rbi-footer p { margin: 4px 0; }
+.rbi-footer small { color: #b8cad2; }
+.rbi-footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 16px; }
+.rbi-footer a { color: #fff; }

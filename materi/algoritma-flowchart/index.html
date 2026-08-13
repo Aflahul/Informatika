@@ -6,6 +6,8 @@
   <meta name="description" content="Media belajar mandiri Algoritma dan Flowchart untuk kelas X PPLG/RPL.">
   <meta name="theme-color" content="#17645f">
   <title>Algoritma dan Flowchart — Media Belajar Mandiri</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/material-shell.css">
   <style>
     :root {
       color-scheme: light;
@@ -207,8 +209,8 @@
     @media print { .site-nav, .progress, .hero-actions, .controls, .quiz-actions { display: none; } body { background: white; } .hero { min-height: auto; } .soft-panel, .paper, .lab { box-shadow: none; break-inside: avoid; } }
   </style>
 </head>
-<body>
-  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+<body data-base="../.." data-page="material">
+  <div data-site-header></div>
   <div class="progress" aria-hidden="true"><span></span></div>
   <nav class="site-nav" aria-label="Navigasi materi">
     <div class="nav-inner">
@@ -343,7 +345,7 @@
     </section>
   </main>
 
-  <footer><p>Media Belajar Mandiri · Algoritma dan Flowchart</p><p><strong>Aflahul Mukmin, S.Kom.</strong></p><small>Dibuat untuk pembelajaran mandiri murid dan pembelajaran Informatika kelas X PPLG/RPL · <a href="../../">Ruang Belajar Informatika</a></small></footer>
+  <div data-site-footer></div>
 
   <script id="flow-core">
     (() => {
@@ -436,5 +438,6 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     })();
   </script>
+  <script type="module" src="../../assets/js/site.js"></script>
 </body>
 </html>

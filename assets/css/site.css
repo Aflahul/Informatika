@@ -1,0 +1,10 @@
+@import url('./foundation.css');
+@import url('./layout.css');
+@import url('./components/header.css');
+@import url('./components/buttons.css');
+@import url('./components/material-catalog.css');
+@import url('./components/footer.css');
+@import url('./pages/home.css');
+@import url('./pages/about.css');
+@import url('./features/animations.css');
+@import url('./responsive.css');
